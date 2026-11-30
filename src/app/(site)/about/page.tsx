@@ -137,6 +137,14 @@ export default function AboutPage() {
                 <dd>{RESUME.location}</dd>
               </div>
               <div>
+                <dt className="text-muted">Age</dt>
+                <dd>{RESUME.age} years old</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Birthday</dt>
+                <dd>{RESUME.birthday}</dd>
+              </div>
+              <div>
                 <dt className="text-muted">Email</dt>
                 <dd>
                   <a

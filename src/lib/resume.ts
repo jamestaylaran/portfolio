@@ -17,6 +17,8 @@ export const RESUME = {
   name: "James Aldrine I. Taylaran",
   headline: "Computer Science Student · Front-End & Full-Stack Developer",
   location: "Taguig City, Metro Manila, Philippines",
+  age: 22,
+  birthday: "December 20, 2003",
   email: "jamestaylaran03@gmail.com",
   phone: "0909 599 5540",
   github: "https://github.com/jamestaylaran",
