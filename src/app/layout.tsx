@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-ryota23.vercel.app"),
   title: "Portfolio",
   description: "Personal portfolio — projects, achievements, and leadership.",
 };

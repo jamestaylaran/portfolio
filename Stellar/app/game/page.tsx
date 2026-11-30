@@ -11,7 +11,7 @@ export const metadata = {
     description:
       "Browser space shooter with NPCs and levels inspired by real astronomical datasets.",
     type: "website",
-    url: "https://example.com/game",
+    url: "https://portfolio-ryota23.vercel.app/game",
     images: [
       {
         url: "/globe.svg",

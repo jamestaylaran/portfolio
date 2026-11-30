@@ -1,1 +1,1 @@
-export { default } from "../../../Stellar/app/game/page";
+export { default, metadata } from "../../../Stellar/app/game/page";
