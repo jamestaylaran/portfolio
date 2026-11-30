@@ -78,6 +78,23 @@ function createLanyardSystem() {
   // on resize). Its ANCHOR Y follows window scroll, so the whole lanyard
   // stays on the landing and scrolls away with the hero.
   const updateAnchor = () => {
+    // On small screens the nav collapses behind a menu button: hang the
+    // badge from that button (top-right). On desktop, hang it from the
+    // Involvement link, exactly as before.
+    const marker = document.querySelector<HTMLElement>(
+      "header [data-badge-anchor]"
+    );
+    const markerRect = marker?.getBoundingClientRect();
+    if (markerRect && markerRect.width > 0) {
+      anchorEl = marker;
+    } else {
+      const link = document.querySelector<HTMLElement>(
+        'header a[href="/involvement"]'
+      );
+      const linkRect = link?.getBoundingClientRect();
+      if (linkRect && linkRect.width > 0) anchorEl = link;
+    }
+
     const r = anchorEl?.getBoundingClientRect();
     anchorX =
       r && r.width > 0 ? r.left + r.width / 2 : window.innerWidth / 2;
@@ -575,11 +592,8 @@ export default function HomeShell({
     if (!el || !rope) return;
     // The lace hangs from directly below the Involvement nav link; the badge
     // rests at the vertical center of the landing and scrolls away with it.
-    const involvement = document.querySelector<HTMLElement>(
-      'header a[href="/involvement"]'
-    );
     const sys = createLanyardSystem();
-    sys.add(el, rope, involvement);
+    sys.add(el, rope, null);
     return () => sys.destroy();
   }, [introDone]);
 
