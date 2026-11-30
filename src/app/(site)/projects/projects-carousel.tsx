@@ -70,6 +70,13 @@ function screenshotUrl(link: string) {
   return `https://image.thum.io/get/width/800/crop/640/noanimate/${link}`;
 }
 
+// Code-owned projects (negative ids) ship a captured homepage image, because a
+// live screenshot service would catch this site's intro animation instead.
+function previewSrc(project: Activity) {
+  if (project.id < 0) return "/portfolio-preview.png";
+  return screenshotUrl(project.link);
+}
+
 function MockBody({ project, pal }: { project: Activity; pal: Palette }) {
   return (
     <div className="px-4 py-4">
@@ -137,7 +144,7 @@ function ProjectPreview({ project, index }: { project: Activity; index: number }
               )}
               {/* Live screenshot of the project's real homepage */}
               <img
-                src={screenshotUrl(project.link)}
+                src={previewSrc(project)}
                 alt={`${project.title} homepage`}
                 onLoad={() => setLoaded(true)}
                 onError={() => setFailed(true)}

@@ -1,9 +1,12 @@
-import { getActivities } from "@/lib/data";
+import { FEATURED_PROJECTS, getActivities } from "@/lib/data";
 import ProjectsCarousel from "./projects-carousel";
 
 export default async function ProjectsPage() {
   const activities = await getActivities();
-  const projects = activities.filter((a) => a.activity_type === "Project");
+  const projects = [
+    ...FEATURED_PROJECTS,
+    ...activities.filter((a) => a.activity_type === "Project"),
+  ];
 
   return (
     <div className="relative glow min-h-screen overflow-hidden bg-background">

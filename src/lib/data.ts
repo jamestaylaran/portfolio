@@ -60,6 +60,23 @@ export async function getActivities(): Promise<Activity[]> {
   return rows as unknown as Activity[];
 }
 
+// Projects that ship with the site itself, pinned to the front of the gallery.
+// They live in code rather than the database so they are always present, even
+// on a fresh database, and cannot be deleted from the owner dashboard.
+export const FEATURED_PROJECTS: Activity[] = [
+  {
+    id: -1,
+    title: "This Portfolio",
+    description:
+      "The site you're on — a dark, motion-forward portfolio with a hanging ID badge, a Postgres-backed owner dashboard, and an editorial project carousel. Built with Next.js, TypeScript, and Tailwind CSS, deployed on Vercel.",
+    activity_type: "Project",
+    date: "2026",
+    link: "https://portfolio-ryota23.vercel.app",
+    sort_order: -1,
+    created_at: "",
+  },
+];
+
 export async function getSkills(): Promise<string[]> {
   const profile = await getProfile();
   return profile.skills
