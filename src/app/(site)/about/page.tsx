@@ -8,8 +8,8 @@ export default function AboutPage() {
         <h1 className="text-3xl font-bold tracking-tight section-head reveal-line">
           About me
         </h1>
-        <p className="mt-2 text-muted reveal">{RESUME.headline}</p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted reveal">
+        <p className="mt-2 text-muted">{RESUME.headline}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
           {RESUME.location}
         </p>
       </ScrollReveal>
@@ -20,7 +20,7 @@ export default function AboutPage() {
             <h2 className="text-lg font-semibold section-head reveal-line">
               Biography
             </h2>
-            <p className="mt-4 leading-relaxed text-muted reveal">
+            <p className="mt-4 leading-relaxed text-muted">
               {RESUME.summary}
             </p>
           </ScrollReveal>
@@ -110,7 +110,7 @@ export default function AboutPage() {
             </h2>
             <div className="mt-4 space-y-5">
               {RESUME.skillGroups.map((group) => (
-                <div key={group.label} className="reveal">
+                <div key={group.label}>
                   <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
                     {group.label}
                   </p>
@@ -132,11 +132,11 @@ export default function AboutPage() {
               Details
             </h2>
             <dl className="mt-4 space-y-3 text-sm">
-              <div className="reveal" style={{ transitionDelay: "100ms" }}>
+              <div>
                 <dt className="text-muted">Location</dt>
                 <dd>{RESUME.location}</dd>
               </div>
-              <div className="reveal" style={{ transitionDelay: "200ms" }}>
+              <div>
                 <dt className="text-muted">Email</dt>
                 <dd>
                   <a
@@ -147,7 +147,7 @@ export default function AboutPage() {
                   </a>
                 </dd>
               </div>
-              <div className="reveal" style={{ transitionDelay: "250ms" }}>
+              <div>
                 <dt className="text-muted">Phone</dt>
                 <dd>
                   <a
@@ -158,7 +158,7 @@ export default function AboutPage() {
                   </a>
                 </dd>
               </div>
-              <div className="reveal" style={{ transitionDelay: "300ms" }}>
+              <div>
                 <dt className="text-muted">GitHub</dt>
                 <dd>
                   <a
