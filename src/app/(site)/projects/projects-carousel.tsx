@@ -116,7 +116,16 @@ function ProjectPreview({ project, index }: { project: Activity; index: number }
   const host = linked ? hostOf(project.link) : "project.preview";
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const showShot = linked && !failed;
+
+  // A cached image can finish loading before React attaches onLoad, which
+  // would leave it invisible at opacity-0. Check the element directly.
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [showShot]);
 
   return (
     <div className="absolute inset-0">
@@ -151,6 +160,7 @@ function ProjectPreview({ project, index }: { project: Activity; index: number }
               )}
               {/* Live screenshot of the project's real homepage */}
               <img
+                ref={imgRef}
                 src={previewSrc(project)}
                 alt={`${project.title} homepage`}
                 onLoad={() => setLoaded(true)}
