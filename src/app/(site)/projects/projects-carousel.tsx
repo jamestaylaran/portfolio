@@ -218,9 +218,12 @@ function ArrowIcon({ dir }: { dir: "left" | "right" }) {
 export default function ProjectsCarousel({ projects }: { projects: Activity[] }) {
   const count = projects.length;
   const [active, setActive] = useState(0);
-  const [step, setStep] = useState(360);
   const [cardW, setCardW] = useState(380);
   const [sideOn, setSideOn] = useState(true);
+  // Degrees between neighbouring cards on the circle, and how wide that
+  // circle is. Wider cards need a wider ring to keep side cards in frame.
+  const ARC_DEG = 30;
+  const radius = Math.max(cardW * 1.75, 620);
 
   const drag = useRef({ active: false, startX: 0, dx: 0 });
   const dragged = useRef(false);
@@ -233,7 +236,6 @@ export default function ProjectsCarousel({ projects }: { projects: Activity[] })
       const sides = vw >= 640;
       setCardW(w);
       setSideOn(sides);
-      setStep(sides ? w + 52 : w * 0.84);
     };
     calc();
     window.addEventListener("resize", calc);
@@ -312,9 +314,16 @@ export default function ProjectsCarousel({ projects }: { projects: Activity[] })
           const abs = Math.abs(off);
           const isActive = off === 0;
           const visible = sideOn ? abs <= 1 : isActive;
-          const scale = isActive ? 1 : 0.82;
-          const opacity = !visible ? 0 : isActive ? 1 : 0.55;
+          const scale = isActive ? 1 : 0.88;
+          const opacity = !visible ? 0 : isActive ? 1 : 0.6;
           const tags = detectTags(p);
+
+          // Place the card on a circle: the active card sits at the front,
+          // neighbours swing around the arc and turn to face the viewer.
+          const theta = (off * ARC_DEG * Math.PI) / 180;
+          const arcX = Math.sin(theta) * radius;
+          const arcZ = (Math.cos(theta) - 1) * radius;
+          const rotateY = -off * ARC_DEG;
 
           return (
             <article
@@ -328,7 +337,7 @@ export default function ProjectsCarousel({ projects }: { projects: Activity[] })
                 zIndex: 30 - abs,
                 opacity,
                 pointerEvents: visible ? "auto" : "none",
-                transform: `translate(-50%, -50%) translateX(${off * step}px) scale(${scale})`,
+                transform: `translate(-50%, -50%) translateX(${arcX}px) translateZ(${arcZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                 filter: isActive ? "none" : "saturate(0.6) brightness(0.82)",
               }}
               aria-hidden={!isActive}
