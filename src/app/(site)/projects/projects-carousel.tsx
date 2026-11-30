@@ -71,9 +71,16 @@ function screenshotUrl(link: string) {
 }
 
 // Code-owned projects (negative ids) ship a captured homepage image, because a
-// live screenshot service would catch this site's intro animation instead.
+// live screenshot service would catch this site's intro animation or a
+// client-rendered loading state instead.
+const LOCAL_PREVIEWS: Record<number, string> = {
+  [-2]: "/sipat-preview.png",
+  [-1]: "/portfolio-preview.png",
+};
+
 function previewSrc(project: Activity) {
-  if (project.id < 0) return "/portfolio-preview.png";
+  const local = LOCAL_PREVIEWS[project.id];
+  if (local) return local;
   return screenshotUrl(project.link);
 }
 

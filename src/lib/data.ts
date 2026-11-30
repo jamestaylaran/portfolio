@@ -65,6 +65,17 @@ export async function getActivities(): Promise<Activity[]> {
 // on a fresh database, and cannot be deleted from the owner dashboard.
 export const FEATURED_PROJECTS: Activity[] = [
   {
+    id: -2,
+    title: "Sipat — Road Hazard Intelligence",
+    description:
+      "Our thesis project: a road-hazard intelligence platform that turns ride footage into a live map of road anomalies, severity analytics, and civic hazard awareness. I was the front-end developer, building the dashboard in Next.js and Tailwind CSS.",
+    activity_type: "Project",
+    date: "2026",
+    link: "https://sipat-web.vercel.app/dashboard",
+    sort_order: -2,
+    created_at: "",
+  },
+  {
     id: -1,
     title: "This Portfolio",
     description:
