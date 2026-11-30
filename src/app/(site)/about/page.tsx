@@ -173,14 +173,16 @@ export default function AboutPage() {
               </div>
             </dl>
 
-            <a
-              href={RESUME.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:border-accent hover:text-accent"
-            >
-              Download résumé <span aria-hidden="true">↗</span>
-            </a>
+            <div className="mt-5">
+              <a
+                href={RESUME.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:border-accent hover:text-accent"
+              >
+                Download résumé <span aria-hidden="true">↗</span>
+              </a>
+            </div>
 
             <h2 className="mt-8 text-lg font-semibold section-head reveal-line">
               Leadership
