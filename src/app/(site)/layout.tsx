@@ -34,10 +34,10 @@ function SocialLink({
       {...(external
         ? { target: "_blank", rel: "noopener noreferrer" }
         : {})}
+      aria-label={label}
       className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-medium text-muted transition hover:border-accent hover:text-white"
     >
       {children}
-      {label}
     </a>
   );
 }
