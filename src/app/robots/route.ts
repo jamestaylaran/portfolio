@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return new Response(
     `User-agent: *
-Allow: /game
+Allow: /arcade
 Allow: /
 
 Sitemap: https://example.com/sitemap.xml`,

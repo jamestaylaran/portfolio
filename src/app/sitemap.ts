@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/game`,
+      url: `${baseUrl}/arcade`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
