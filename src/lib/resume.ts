@@ -22,6 +22,8 @@ export const RESUME = {
   email: "jamestaylaran03@gmail.com",
   phone: "0909 599 5540",
   github: "https://github.com/jamestaylaran",
+  facebook: "https://web.facebook.com/jamesaldrine.taylaran",
+  instagram: "https://www.instagram.com/jamestylrn_",
   resumeUrl: "/resume.pdf",
 
   summary:
