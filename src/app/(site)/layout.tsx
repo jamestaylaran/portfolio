@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getProfile } from "@/lib/data";
 import { isDatabaseConfigured } from "@/lib/db";
 import DatabaseNotice from "@/components/DatabaseNotice";
+import LiveBackground from "@/components/LiveBackground";
 import SiteNav from "@/components/SiteNav";
 import type { ReactNode } from "react";
 
@@ -34,6 +35,8 @@ export default async function SiteLayout({
 
   return (
     <div className="flex flex-col min-h-screen">
+      <LiveBackground />
+
       <header className="site-header sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
         <SiteNav
           avatarText={profile.avatar_text}
@@ -42,9 +45,9 @@ export default async function SiteLayout({
         />
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
 
-      <footer className="border-t border-border">
+      <footer className="relative z-10 border-t border-border">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-muted sm:flex-row">
           <p>
             © {year} {profile.name}. All rights reserved.
