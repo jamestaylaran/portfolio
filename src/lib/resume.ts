@@ -50,12 +50,13 @@ export const RESUME = {
     {
       name: "SIPAT",
       subtitle: "Spatial Infrastructure and Pavement Assessment Technology",
-      role: "Thesis / Capstone Project",
-      link: "https://sipat-web.vercel.app/dashboard",
+      role: "Frontend Developer · Thesis / Capstone",
+      link: "https://github.com/eduardodfran/sipat-ml",
       bullets: [
         "Contributed to a computer vision-based system for detecting and assessing road surface damage.",
         "Worked with object detection, GPS/GNSS data, and road-condition mapping.",
         "Helped develop the system workflows, documentation, and research methodology.",
+        "Applied software development and problem-solving concepts to a real-world infrastructure monitoring problem.",
       ],
       tech: ["Computer Vision", "Object Detection", "GPS/GNSS"],
     },
@@ -64,9 +65,9 @@ export const RESUME = {
       subtitle: "Court Search and Booking Web Application",
       role: "Academic Web Development Project",
       bullets: [
-        "Built a web interface for searching and booking sports courts.",
+        "Developed a web-based interface for searching and booking sports courts.",
         "Implemented interactive search, location-based court selection, booking modals, and navigation.",
-        "Focused on usability, responsive design, and straightforward user interaction.",
+        "Built the application's interface and functionality with HTML, CSS, and JavaScript.",
       ],
       tech: ["HTML", "CSS", "JavaScript"],
     },
@@ -76,10 +77,9 @@ export const RESUME = {
       role: "Sole Full-Stack Developer",
       link: "https://github.com/jamestaylaran/thrift-apparel",
       bullets: [
-        "Migrated a React + Express store from MySQL and self-managed JWT auth to Supabase, consolidating Postgres, auth, storage, and row-level security into one managed backend.",
-        "Engineered checkout as a Postgres SECURITY DEFINER stored procedure that validates stock and decrements inventory in a single transaction, preventing overselling under concurrent orders.",
-        "Enforced defense-in-depth with RLS and zero browser-facing database policies — every query flows through 26 REST endpoints on an Express API layer, with admin routes behind role-based middleware.",
-        "Delivered the full storefront and an admin dashboard for products, inventory, orders, and customers, validated with a headless-Chrome E2E suite and continuous Vercel deploys.",
+        "Migrated a React + Express e-commerce platform from MySQL and self-managed JWT authentication to Supabase, consolidating PostgreSQL, authentication, file storage, and row-level security into a single managed backend.",
+        "Developed a complete platform with shopping features, automated receipt emails, order management, and a comprehensive admin dashboard.",
+        "Implemented end-to-end testing and continuous deployment through GitHub and Vercel.",
       ],
       tech: [
         "React",
@@ -87,11 +87,17 @@ export const RESUME = {
         "Express",
         "Supabase",
         "PostgreSQL",
+        "Nodemailer",
         "Puppeteer",
         "Vercel",
       ],
     },
   ] satisfies ResumeProject[],
+
+  certifications: [
+    "Participation in System Fair (2026)",
+    "freeCodeCamp — Responsive Web Design Certification",
+  ],
 
   leadership: [
     { organization: "BEST-CS", position: "Treasurer" },

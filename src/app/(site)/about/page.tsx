@@ -207,6 +207,21 @@ export default function AboutPage() {
             </div>
 
             <h2 className="mt-8 text-lg font-semibold section-head reveal-line">
+              Certifications
+            </h2>
+            <ul className="mt-4 space-y-2">
+              {RESUME.certifications.map((cert) => (
+                <li
+                  key={cert}
+                  className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                >
+                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                  <span>{cert}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h2 className="mt-8 text-lg font-semibold section-head reveal-line">
               Career interests
             </h2>
             <div className="mt-4 flex flex-wrap gap-2">
