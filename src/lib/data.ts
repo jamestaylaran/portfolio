@@ -86,6 +86,17 @@ export const FEATURED_PROJECTS: Activity[] = [
     sort_order: -1,
     created_at: "",
   },
+  {
+    id: -3,
+    title: "Stellar Interceptor",
+    description:
+      "The arcade mini-game built into my portfolio: a wave-based space shooter with enemy drones and capital ships, themed from real astronomical data — NASA exoplanets, JPL asteroids, and Messier deep-sky objects. Built in React and TypeScript on Next.js with a canvas game loop.",
+    activity_type: "Project",
+    date: "2026",
+    link: "https://portfolio-xi-tawny-v1l24yiaz3.vercel.app/arcade",
+    sort_order: -3,
+    created_at: "",
+  },
 ];
 
 export async function getSkills(): Promise<string[]> {

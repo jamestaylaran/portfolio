@@ -74,6 +74,7 @@ function screenshotUrl(link: string) {
 // live screenshot service would catch this site's intro animation or a
 // client-rendered loading state instead.
 const LOCAL_PREVIEWS: Record<number, string> = {
+  [-3]: "/arcade-preview.png",
   [-2]: "/sipat-preview.png",
   [-1]: "/portfolio-preview.png",
 };
