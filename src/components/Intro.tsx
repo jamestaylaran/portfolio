@@ -56,7 +56,7 @@ export default function Intro() {
       <div
         className="mt-8 rounded-full border border-border bg-surface px-6 py-2.5 text-xs text-muted intro-url"
       >
-        www.rifiq.vercel.app
+        www.vercel.com/ryota23
       </div>
     </div>
   );
